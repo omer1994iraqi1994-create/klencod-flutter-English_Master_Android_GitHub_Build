@@ -1,0 +1,6 @@
+{
+  "name": "English Master",
+  "description": "تطبيق متكامل لتعليم اللغة الإنجليزية من الصفر حتى الإتقان (A1–C2) مع شرح عربي ومدرس ذكي.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Graduation cap + open book silhouette centered inside 66dp safe zone -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,28L26,41L54,54L82,41L54,28Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M36,48.5V60.5C36,66.2 44.1,70 54,70C63.9,70 72,66.2 72,60.5V48.5L54,57L36,48.5Z" />
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M78,43V61C78,62.6 76.7,64 75,64C73.3,64 72,62.6 72,61V45.8L78,43Z" />
+    <path
+        android:fillColor="#FBBF24"
+        android:pathData="M54,73.5C47.5,73.5 41.2,71.8 36,68.8V74.8C41.2,77.6 47.4,79 54,79C60.6,79 66.8,77.6 72,74.8V68.8C66.8,71.8 60.5,73.5 54,73.5Z" />
+</vector>

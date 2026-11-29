@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">English Master</string>
+    <string name="app_subtitle">تعلم الإنجليزية من الصفر حتى الإتقان</string>
+    <string name="nav_home">الرئيسية</string>
+    <string name="nav_learn">الدروس</string>
+    <string name="nav_tutor">المدرس الذكي</string>
+    <string name="nav_progress">إنجازاتي</string>
+    <string name="sign_in_google">تسجيل الدخول بحساب Google</string>
+    <string name="sign_out">تسجيل الخروج</string>
+    <string name="start_learning">ابدأ التعلم</string>
+    <string name="continue_last_lesson">أكمل آخر درس</string>
+    <string name="words_of_today">كلمات اليوم</string>
+    <string name="conversation_of_today">محادثة اليوم</string>
+    <string name="test_your_level">اختبر مستواك</string>
+    <string name="your_progress">نسبة تقدمك</string>
+    <string name="daily_challenge">تحدي اليوم</string>
+    <string name="weekly_quiz">الاختبار الأسبوعي</string>
+    <string name="review_learned_words">مراجعة كلماتي</string>
+</resources>

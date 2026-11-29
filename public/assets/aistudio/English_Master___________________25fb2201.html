@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>English Master – تعلم الإنجليزية</title>
+<style>
+:root{--bg:#F8F5F2;--card:#FFFFFF;--tx:#2D2D2D;--mu:#6b6866;--pr:#2D2D2D;--pr2:#1a1a1a;--on:#F8F5F2;--ok:#2f8f4e;--no:#c0392b;--bd:#e6e1db;--ac:#2D2D2D;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2D2D2D;--card:#383838;--tx:#F8F5F2;--mu:#b4afaa;--pr:#F8F5F2;--pr2:#ffffff;--on:#2D2D2D;--bd:#4a4a4a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2D2D2D;--card:#383838;--tx:#F8F5F2;--mu:#b4afaa;--pr:#F8F5F2;--pr2:#ffffff;--on:#2D2D2D;--bd:#4a4a4a;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6;padding-bottom:76px}
+main{max-width:640px;margin:auto;padding:14px}
+h1,h2,h3{margin:.3em 0}
+.top{display:flex;justify-content:space-between;align-items:center}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin:10px 0}
+.btn{background:var(--pr);color:var(--on);border:0;border-radius:12px;padding:12px 16px;font:inherit;font-weight:700;cursor:pointer;width:100%;margin:4px 0}
+.btn.s{background:var(--card);color:var(--pr);border:1px solid var(--pr)}
+.btn.sm{width:auto;padding:6px 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px 8px;text-align:center;cursor:pointer;font:inherit;color:var(--tx)}
+.tile b{display:block;font-size:26px}
+.bar{height:10px;background:var(--bd);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--mu),var(--pr))}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0}.chip{flex:none;padding:6px 14px;border-radius:99px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;cursor:pointer}.chip.on{background:var(--pr);color:var(--on);border-color:var(--pr)}
+.en{direction:ltr;text-align:left;font-weight:700}
+.opt{display:block;width:100%;text-align:start;margin:6px 0;padding:12px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit;cursor:pointer}
+.opt.ok{background:#16a34a22;border-color:var(--ok)}.opt.no{background:#dc262622;border-color:var(--no)}
+.row{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.emo{font-size:40px}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--bd);display:flex;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{flex:1;border:0;background:none;color:var(--mu);padding:10px 2px;font:inherit;font-size:12px;cursor:pointer}nav button.on{color:var(--pr);font-weight:700}nav b{display:block;font-size:20px}
+.msg{padding:10px 12px;border-radius:14px;margin:6px 0;max-width:88%;white-space:pre-wrap}.me{background:var(--pr);color:var(--on);margin-inline-start:auto}.ai{background:var(--card);border:1px solid var(--bd)}
+input,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font:inherit}
+.mu{color:var(--mu);font-size:14px}.bdg{display:inline-block;padding:6px 10px;margin:3px;border-radius:12px;background:var(--bg);border:1px solid var(--bd)}.bdg.off{opacity:.35}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+const LV=["A1","A2","B1","B2","C1","C2"],LN=["مبتدئ","أساسي","متوسط","فوق المتوسط","متقدم","إتقان"];
+const W=[
+[["apple","تفاحة","🍎","أبل"],["water","ماء","💧","ووتر"],["book","كتاب","📖","بوك"],["house","منزل","🏠","هاوس"],["cat","قطة","🐱","كات"],["sun","شمس","☀️","صن"],["car","سيارة","🚗","كار"],["friend","صديق","🤝","فرند"]],
+[["airport","مطار","✈️"],["ticket","تذكرة","🎫"],["kitchen","مطبخ","🍳"],["weather","طقس","⛅"],["doctor","طبيب","🩺"],["market","سوق","🛒"],["holiday","عطلة","🏖️"],["message","رسالة","💬"]],
+[["experience","خبرة","🎓"],["environment","بيئة","🌍"],["decision","قرار","⚖️"],["achieve","يحقق","🏆"],["improve","يحسّن","📈"],["opportunity","فرصة","🚪"],["comfortable","مريح","🛋️"],["advice","نصيحة","💡"]],
+[["ambition","طموح","🎯"],["reliable","موثوق","🔒"],["negotiate","يفاوض","🤝"],["consequence","نتيجة","➡️"],["efficient","فعّال","⚙️"],["perspective","منظور","👁️"],["adapt","يتكيف","🦎"],["sustainable","مستدام","♻️"]],
+[["inevitable","حتمي","⏳"],["meticulous","دقيق جداً","🔍"],["scrutinize","يمحّص","🧐"],["resilient","مرن وصلب","💪"],["elaborate","يفصّل","📝"],["ubiquitous","منتشر في كل مكان","🌐"],["pragmatic","عملي","🛠️"],["mitigate","يخفّف","🛡️"]],
+[["ephemeral","زائل","🫧"],["ineffable","لا يوصف","✨"],["serendipity","صدفة سعيدة","🍀"],["quintessential","المثال الأمثل","👑"],["obfuscate","يُعمّي","🌫️"],["eloquent","فصيح","🎤"],["juxtapose","يضع جنباً إلى جنب","↔️"],["paradigm","نموذج","📐"]]];
+const AB=["Apple","Ball","Cat","Dog","Egg","Fish","Girl","Hat","Ice","Juice","Key","Lion","Moon","Nose","Orange","Pen","Queen","Rain","Sun","Tree","Umbrella","Van","Water","Box","Yellow","Zebra"];
+const CV=[
+[["Hello! How are you?","مرحباً! كيف حالك؟"],["I am fine, thank you. And you?","أنا بخير، شكراً. وأنت؟"],["What is your name?","ما اسمك؟"],["My name is Sara.","اسمي سارة."],["Nice to meet you.","تشرفت بمعرفتك."]],
+[["Excuse me, where is the station?","لو سمحت، أين المحطة؟"],["Go straight and turn left.","اذهب مباشرة ثم انعطف يساراً."],["How much is the ticket?","كم سعر التذكرة؟"],["It is ten dollars.","عشرة دولارات."],["Thank you very much!","شكراً جزيلاً!"]],
+[["What do you do for a living?","ماذا تعمل؟"],["I work as an engineer.","أعمل مهندساً."],["Have you ever travelled abroad?","هل سافرت للخارج من قبل؟"],["Yes, I have been to Turkey twice.","نعم، زرت تركيا مرتين."],["That sounds amazing!","يبدو ذلك رائعاً!"]],
+[["Could you give me some feedback on my report?","هل يمكنك إعطائي رأيك في تقريري؟"],["Certainly. It is well written, but it could be shorter.","بالتأكيد. مكتوب جيداً لكن يمكن اختصاره."],["I would appreciate your suggestions.","سأقدّر اقتراحاتك."],["If I were you, I would add a summary.","لو كنت مكانك لأضفت ملخصاً."],["That is a great idea.","فكرة رائعة."]],
+[["Do you think remote work is sustainable?","هل تعتقد أن العمل عن بعد مستدام؟"],["It depends on how teams adapt to it.","يعتمد على كيفية تكيّف الفرق معه."],["Nevertheless, productivity has increased.","ومع ذلك ازدادت الإنتاجية."],["I tend to agree, to a certain extent.","أميل للموافقة إلى حد ما."],["Let us revisit this next week.","لنعد لهذا الموضوع الأسبوع القادم."]],
+[["The notion of success is inherently subjective.","فكرة النجاح ذاتية بطبيعتها."],["Precisely, it hinges upon one’s values.","بالضبط، فهي تعتمد على قيم المرء."],["One might argue that ambition is overrated.","قد يرى البعض أن الطموح مبالغ في تقديره."],["That is a compelling point.","هذه نقطة مقنعة."],["I stand corrected.","أقرّ بخطئي."]]];
+const G=[
+{t:"الفعل to be (am / is / are)",e:"نستخدم <b>am</b> مع I، و<b>is</b> مع he / she / it، و<b>are</b> مع you / we / they.",ex:["I am a student. – أنا طالب.","She is happy. – هي سعيدة.","They are friends. – هم أصدقاء."],q:[["She ___ a teacher.",["am","is","are"],1,"مع she نستخدم is."],["We ___ at home.",["is","am","are"],2,"مع we نستخدم are."]]},
+{t:"الماضي البسيط Past Simple",e:"نضيف <b>-ed</b> للأفعال المنتظمة مثل walk → walked. وهناك أفعال شاذة مثل go → went.",ex:["I played football. – لعبت كرة القدم.","He went to school. – ذهب إلى المدرسة."],q:[["Yesterday I ___ to the market.",["go","went","goed"],1,"go فعل شاذ ماضيه went."],["She ___ the door.",["opened","open","opens"],0,"الماضي المنتظم: opened."]]},
+{t:"المضارع التام Present Perfect",e:"نستخدم <b>have/has + التصريف الثالث</b> للتعبير عن تجربة أو شيء بدأ في الماضي وله أثر الآن.",ex:["I have seen this film. – شاهدت هذا الفيلم.","She has lived here for 5 years. – تعيش هنا منذ 5 سنوات."],q:[["He ___ finished his work.",["have","has","had"],1,"مع he نستخدم has."],["I have ___ Paris.",["visit","visited","visiting"],1,"بعد have نستخدم التصريف الثالث visited."]]},
+{t:"الجمل الشرطية الثانية Second Conditional",e:"<b>If + past simple, would + verb</b> لموقف غير واقعي أو خيالي.",ex:["If I had money, I would travel. – لو كان معي مال لسافرت."],q:[["If I ___ rich, I would help people.",["am","were","will be"],1,"في الشرطية الثانية نستخدم were."],["She ___ come if you asked her.",["would","will","did"],0,"النتيجة تأتي بـ would."]]},
+{t:"المبني للمجهول Passive Voice",e:"<b>be + التصريف الثالث</b> عندما يهمنا الحدث لا الفاعل.",ex:["The report was written yesterday. – كُتب التقرير أمس.","English is spoken worldwide. – تُتحدث الإنجليزية في العالم."],q:[["The window ___ by the boy.",["broke","was broken","has break"],1,"المبني للمجهول: was broken."],["Rice ___ in Asia.",["is grown","grows","is grow"],0,"is grown = تُزرع."]]},
+{t:"الانعكاس بعد أدوات النفي Inversion",e:"بعد عبارات مثل <b>Never / Rarely / Hardly</b> في بداية الجملة نقلب ترتيب الفعل المساعد والفاعل.",ex:["Never have I seen such beauty. – لم أرَ جمالاً كهذا قط."],q:[["Rarely ___ he arrive on time.",["does","do","is"],0,"Rarely does he... انعكاس."],["Never ___ I heard such a story.",["had","have","has"],1,"Never have I heard."]]}];
+const R=[
+{en:"Tom has a small dog. The dog is brown. Every morning, Tom walks with his dog in the park.",ar:"لدى توم كلب صغير. الكلب بني اللون. كل صباح يتمشى توم مع كلبه في الحديقة.",q:["ما لون الكلب؟",["أسود","بني","أبيض"],1]},
+{en:"Last summer, we visited my grandmother in the village. We ate fresh fruit and played in the garden until sunset.",ar:"الصيف الماضي زرنا جدتي في القرية. أكلنا فاكهة طازجة ولعبنا في الحديقة حتى الغروب.",q:["أين ذهبوا؟",["إلى المدينة","إلى القرية","إلى البحر"],1]},
+{en:"Learning a language takes time. Many people give up early, but those who practise daily improve quickly and gain confidence.",ar:"تعلم اللغة يحتاج وقتاً. كثيرون يستسلمون مبكراً، لكن من يتدرب يومياً يتحسن بسرعة ويكتسب الثقة.",q:["ماذا يفعل من ينجح؟",["يتدرب يومياً","ينتظر","يتوقف"],0]},
+{en:"Although technology has made communication easier, some experts warn that it may reduce meaningful face-to-face interaction.",ar:"رغم أن التقنية سهّلت التواصل، يحذر بعض الخبراء من أنها قد تقلل التفاعل الحقيقي وجهاً لوجه.",q:["ما تحذير الخبراء؟",["التقنية غالية","تقليل التفاعل المباشر","التواصل صعب"],1]},
+{en:"Climate change demands collective action; individual efforts, however admirable, cannot substitute for coordinated policy.",ar:"التغير المناخي يتطلب عملاً جماعياً؛ فالجهود الفردية مهما كانت جديرة بالإعجاب لا تغني عن سياسات منسقة.",q:["ما المطلوب أساساً؟",["جهود فردية فقط","عمل جماعي وسياسات منسقة","لا شيء"],1]},
+{en:"Language is not merely a vehicle for thought; it shapes the very contours of what we are able to conceive.",ar:"اللغة ليست مجرد وسيلة للفكر؛ بل ترسم حدود ما نستطيع تصوره.",q:["ماذا تفعل اللغة بحسب النص؟",["تنقل الفكر فقط","تشكّل ما نتصوره","لا علاقة لها بالفكر"],1]}];
+const ST=[{t:"القطة والفأر",en:"A cat saw a mouse. The mouse ran fast. The cat was tired. The mouse laughed and went home.",ar:"رأت قطة فأراً. ركض الفأر بسرعة. تعبت القطة. ضحك الفأر وذهب إلى بيته."},
+{t:"الهدية",en:"Ali wanted to buy a gift for his mother. He saved money for two weeks. When he gave her the flower, she smiled and hugged him.",ar:"أراد علي شراء هدية لأمه. وفّر المال لأسبوعين. حين أعطاها الزهرة ابتسمت وعانقته."},
+{t:"الرحلة الصعبة",en:"Nora missed her flight because of the traffic. Instead of getting upset, she booked another ticket and arrived the next morning.",ar:"فاتت نورا رحلتها بسبب الازدحام. بدلاً من الغضب، حجزت تذكرة أخرى ووصلت صباح اليوم التالي."}];
+const WR=[["أنا أحب القهوة","i love coffee"],["هي تعيش في لندن","she lives in london"],["لدي كتاب جديد","i have a new book"],["نحن نذهب إلى المدرسة","we go to school"],["هل تتكلم الإنجليزية؟","do you speak english"]];
+const BD=[["🌱","أول درس",s=>cnt(s)>=1],["🔥","3 أيام متتالية",s=>s.streak>=3],["⭐","100 نقطة",s=>s.xp>=100],["💎","500 نقطة",s=>s.xp>=500],["📚","10 دروس",s=>cnt(s)>=10],["🏅","مستوى كامل",s=>LV.some((_,i)=>lp(s,i)>=100)]];
+let S={lvl:0,xp:0,streak:0,last:"",done:{},learned:{},theme:"",lastLesson:"",day:{}},view="home",sub="",chat=[],sample=null;
+try{Object.assign(S,JSON.parse(localStorage.getItem("em")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("em",JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id),cnt=s=>Object.keys(s.done).length,lp=(s,i)=>Math.min(100,Math.round(Object.keys(s.done).filter(k=>k.startsWith(i+":")).length/8*100));
+const TP=["words","conv","gram","listen","read","write","story","test"];
+function pct(){return lp(S,S.lvl)}
+function day(){return new Date().toISOString().slice(0,10)}
+function touch(){const d=day();if(S.last!==d){const y=new Date(Date.now()-864e5).toISOString().slice(0,10);S.streak=S.last===y?S.streak+1:1;S.last=d}}
+function award(k,x){touch();if(!S.done[S.lvl+":"+k]){S.done[S.lvl+":"+k]=1}S.xp+=x;S.lastLesson=k;save()}
+function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+window.sp=t=>speak(t);
+const lvlLvl=()=>Math.floor(S.xp/100)+1;
+function shuf(a){return a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
+function wq(l,n,listen){return shuf(W[l]).slice(0,n).map(w=>{const o=shuf([w[1],...shuf(W[l].filter(x=>x!==w)).slice(0,3).map(x=>x[1])]);return{q:listen?"استمع ثم اختر المعنى 🔊":"ما معنى: "+w[0]+" ؟",s:listen?w[0]:null,o,a:o.indexOf(w[1]),w:"الصحيح: "+w[0]+" = "+w[1]}})}
+function gq(l){return G[l].q.map(x=>({q:x[0],o:x[1],a:x[2],w:x[3],en:1}))}
+function quiz(qs,key,title,xpEach){let i=0,ok=0;const el=$("app");
+function show(){if(i>=qs.length){const x=ok*xpEach;award(key,x+5);el.innerHTML=`<div class="card" style="text-align:center"><h2>انتهى ${title} 🎉</h2><p>النتيجة: ${ok}/${qs.length}</p><p>+${x+5} نقطة</p><button class="btn" onclick="go('learn')">رجوع</button></div>`;return}
+const q=qs[i];el.innerHTML=`<div class="card"><div class="row"><span class="mu">${title} ${i+1}/${qs.length}</span>${q.s?`<button class="btn sm" onclick="sp('${q.s}')">🔊</button>`:""}</div><div class="bar"><i style="width:${i/qs.length*100}%"></i></div><h3 ${q.en?'class="en"':''}>${q.q}</h3>${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join("")}<div id="fb"></div></div>`;
+if(q.s)speak(q.s);
+el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const j=+b.dataset.j;el.querySelectorAll(".opt").forEach(x=>x.disabled=true);el.querySelectorAll(".opt")[q.a].classList.add("ok");if(j===q.a)ok++;else b.classList.add("no");$("fb").innerHTML=`<p>${j===q.a?"✅ أحسنت!":"❌ إجابة خاطئة"} ${q.w}</p><button class="btn" id="nx">التالي</button>`;$("nx").onclick=()=>{i++;show()}})}
+show()}
+function go(v,s){view=v;sub=s||"";render();scrollTo(0,0)}window.go=go;
+function head(t,back){return`<div class="top"><h2>${t}</h2>${back?`<button class="btn sm s" onclick="go('learn')">رجوع</button>`:""}</div>`}
+function chips(){return`<div class="chips">${LV.map((l,i)=>`<button class="chip ${i==S.lvl?"on":""}" onclick="S.lvl=${i};save();render()">${l} ${LN[i]}</button>`).join("")}</div>`}
+function render(){document.documentElement.dataset.theme=S.theme||"";
+$("nav").innerHTML=[["home","🏠","الرئيسية"],["learn","📚","الدروس"],["tutor","🤖","المدرس"],["me","🏆","إنجازاتي"]].map(([k,i,t])=>`<button class="${view==k?"on":""}" onclick="go('${k}')"><b>${i}</b>${t}</button>`).join("");
+const A=$("app"),l=S.lvl;
+if(view=="home"){const dw=shuf(W[l].slice()).slice(0,3);const dd=W[l][new Date().getDate()%W[l].length];
+A.innerHTML=`<div class="top"><div><h1>English Master</h1><span class="mu">تعلم الإنجليزية بذكاء</span></div><button class="chip" onclick="S.theme=document.documentElement.dataset.theme=='dark'?'light':'dark';save();render()">🌓</button></div>
+${chips()}<div class="card"><div class="row"><b>تقدمك في ${LV[l]}</b><b>${pct()}%</b></div><div class="bar"><i style="width:${pct()}%"></i></div><p class="mu">🔥 ${S.streak} يوم متتالٍ · ⭐ ${S.xp} نقطة · المستوى ${lvlLvl()}</p></div>
+<button class="btn" onclick="go('sec','words')">🚀 ابدأ التعلم</button>
+<button class="btn s" onclick="${S.lastLesson?`go('sec','${S.lastLesson}')`:"go('sec','words')"}">▶️ أكمل آخر درس</button>
+<div class="card"><h3>📖 كلمة اليوم</h3><div class="row"><div><span class="emo">${dd[2]}</span><div class="en">${dd[0]}</div><div>${dd[1]}</div></div><button class="btn sm" onclick="sp('${dd[0]}')">🔊</button></div></div>
+<div class="grid"><button class="tile" onclick="go('tutor')"><b>💬</b>محادثة اليوم</button><button class="tile" onclick="go('sec','place')"><b>🎯</b>اختبر مستواك</button><button class="tile" onclick="go('sec','test')"><b>⚡</b>تحدي اليوم</button><button class="tile" onclick="go('sec','review')"><b>🔁</b>مراجعة كلماتي</button></div>`}
+else if(view=="learn"){const T=[["letters","🔤","الحروف والنطق"],["words","🖼️","الكلمات والصور"],["conv","🗣️","محادثات يومية"],["gram","📘","القواعد"],["listen","🎧","الاستماع"],["speak","🎤","التحدث"],["read","📰","القراءة"],["write","✍️","الكتابة"],["story","📚","قصص قصيرة"],["test","📝","اختبارات"]];
+A.innerHTML=head("الأقسام")+chips()+`<div class="grid">${T.map(t=>`<button class="tile" onclick="go('sec','${t[0]}')"><b>${t[1]}</b>${t[2]}${S.done[l+":"+t[0]]?" ✅":""}</button>`).join("")}</div>`}
+else if(view=="sec")sec();
+else if(view=="tutor")tutor();
+else if(view=="me"){const s=S;A.innerHTML=head("إنجازاتي")+`<div class="card"><p>⭐ النقاط: <b>${s.xp}</b> · 🎖️ المستوى: <b>${lvlLvl()}</b> · 🔥 السلسلة: <b>${s.streak}</b></p>${LV.map((x,i)=>`<div class="row"><span>${x} ${LN[i]}</span><span>${lp(s,i)}%</span></div><div class="bar"><i style="width:${lp(s,i)}%"></i></div>`).join("")}</div><div class="card"><h3>الشارات</h3>${BD.map(b=>`<span class="bdg ${b[2](s)?"":"off"}">${b[0]} ${b[1]}</span>`).join("")}</div><button class="btn s" onclick="if(confirm('مسح كل التقدم؟')){S={lvl:0,xp:0,streak:0,last:'',done:{},learned:{},theme:S.theme,lastLesson:'',day:{}};save();render()}">إعادة ضبط التقدم</button>`}}
+function sec(){const A=$("app"),l=S.lvl,B=head("",1).replace("<h2></h2>","<h2>"+LV[l]+"</h2>");
+if(sub=="letters"){A.innerHTML=head("الحروف",1)+`<p class="mu">اضغط على أي حرف لسماع نطقه وكلمة مثال.</p><div class="grid" style="grid-template-columns:repeat(3,1fr)">${AB.map((w,i)=>`<button class="tile" onclick="sp('${String.fromCharCode(65+i)}. ${w}')"><b class="en" style="text-align:center">${w[0]}${w[0].toLowerCase()}</b><span class="en">${w}</span></button>`).join("")}</div><button class="btn" onclick="award('letters',10);go('learn')">أنهيت الدرس ✅ (+10)</button>`}
+else if(sub=="words"){A.innerHTML=head("كلمات "+LV[l],1)+W[l].map(w=>`<div class="card row"><span class="emo">${w[2]}</span><div style="flex:1"><div class="en">${w[0]}</div><div>${w[1]}${w[3]?` <span class="mu">(${w[3]})</span>`:""}</div></div><button class="btn sm" onclick="sp('${w[0]}')">🔊</button></div>`).join("")+`<button class="btn" id="d">تعلمتها ✅ ابدأ التمرين</button>`;$("d").onclick=()=>{S.learned[l]=W[l].map(w=>w[0]);save();quiz(wq(l,6),"words","تمرين الكلمات",5)}}
+else if(sub=="conv"){A.innerHTML=head("محادثة",1)+CV[l].map((c,i)=>`<div class="card"><div class="en">${i%2?"👩":"👨"} ${c[0]} <button class="btn sm" onclick="sp('${c[0].replace(/'/g,"")}')">🔊</button></div><div class="mu">${c[1]}</div></div>`).join("")+`<button class="btn" id="d">تمرين على المحادثة</button>`;$("d").onclick=()=>quiz(CV[l].slice(0,4).map((c,i)=>{const o=shuf([c[1],...shuf(CV[l].filter(x=>x!==c)).slice(0,2).map(x=>x[1])]);return{q:c[0],en:1,o,a:o.indexOf(c[1]),w:"الترجمة: "+c[1]}}),"conv","تمرين المحادثة",5)}
+else if(sub=="gram"){const g=G[l];A.innerHTML=head("القواعد",1)+`<div class="card"><h3>${g.t}</h3><p>${g.e}</p>${g.ex.map(x=>`<div class="en">• ${x.split(" – ")[0]} <button class="btn sm" onclick="sp('${x.split(" – ")[0].replace(/'/g,"")}')">🔊</button></div><div class="mu">${x.split(" – ")[1]||""}</div>`).join("")}</div><button class="btn" id="d">ابدأ التمرين</button>`;$("d").onclick=()=>quiz(gq(l),"gram","تمرين القواعد",10)}
+else if(sub=="listen")quiz(wq(l,6,1),"listen","الاستماع",5);
+else if(sub=="speak"){let i=0;const sents=CV[l].map(c=>c[0]);A.innerHTML=head("التحدث",1)+`<div class="card"><p class="mu">اضغط 🔊 للاستماع ثم 🎤 وكرر الجملة.</p><h3 class="en" id="ss">${sents[0]}</h3><button class="btn s" onclick="sp(document.getElementById('ss').textContent)">🔊 استمع</button><button class="btn" id="mic">🎤 تحدث</button><div id="res"></div><button class="btn s" id="nx">الجملة التالية</button></div>`;
+$("nx").onclick=()=>{i++;if(i>=sents.length){award("speak",15);go("learn");return}$("ss").textContent=sents[i];$("res").innerHTML=""};
+$("mic").onclick=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){$("res").innerHTML="<p>التعرف على الصوت غير متاح بهذا المتصفح؛ كرر الجملة بصوت عالٍ ثم انتقل للتالية. 👍</p>";return}const r=new SR();r.lang="en-US";r.onresult=e=>{const h=e.results[0][0].transcript.toLowerCase().replace(/[^a-z ]/g,"").split(" "),t=sents[i].toLowerCase().replace(/[^a-z ]/g,"").split(" ");const m=Math.round(t.filter(x=>h.includes(x)).length/t.length*100);S.xp+=m>=70?5:1;save();$("res").innerHTML=`<p class="en">${e.results[0][0].transcript}</p><p>${m>=70?"✅ ممتاز":"🔁 حاول مجدداً"} – دقة ${m}%</p>`};r.onerror=()=>$("res").innerHTML="<p>تعذر التسجيل، تأكد من إذن الميكروفون.</p>";r.start()}}
+else if(sub=="read"){const r=R[l];A.innerHTML=head("القراءة",1)+`<div class="card"><p class="en">${r.en}</p><button class="btn sm" onclick="sp(R[${l}].en)">🔊 استمع</button><details><summary>عرض الترجمة</summary><p>${r.ar}</p></details></div><button class="btn" id="d">أسئلة الفهم</button>`;$("d").onclick=()=>quiz([{q:r.q[0],o:r.q[1],a:r.q[2],w:"الإجابة في النص."}],"read","فهم المقروء",10)}
+else if(sub=="write"){let i=0,ok=0;const f=()=>{if(i>=WR.length){award("write",ok*8+5);A.innerHTML=`<div class="card"><h2>أحسنت ✍️</h2><p>${ok}/${WR.length}</p><button class="btn" onclick="go('learn')">رجوع</button></div>`;return}A.innerHTML=head("الكتابة",1)+`<div class="card"><p>اكتب بالإنجليزية:</p><h3>${WR[i][0]}</h3><input class="en" id="in" autocomplete="off" autocapitalize="off"><button class="btn" id="ck">تحقق</button><div id="fb"></div></div>`;$("ck").onclick=()=>{const v=$("in").value.toLowerCase().replace(/[^a-z ]/g,"").trim();const c=v===WR[i][1];if(c)ok++;$("fb").innerHTML=`<p>${c?"✅ صحيح!":"❌ الصحيح:"} <span class="en">${WR[i][1]}</span></p><button class="btn" id="n2">التالي</button>`;$("n2").onclick=()=>{i++;f()}};};f()}
+else if(sub=="story"){A.innerHTML=head("القصص",1)+ST.map((s,i)=>`<div class="card"><h3>${s.t}</h3>${s.en.split(". ").map((x,j)=>`<div class="en">${x.replace(/\.$/,"")}.</div>`).join("")}<button class="btn sm" onclick="sp(ST[${i}].en)">🔊 استمع</button><details><summary>الترجمة</summary><p>${s.ar}</p></details></div>`).join("")+`<button class="btn" onclick="award('story',10);go('learn')">قرأت القصص ✅</button>`}
+else if(sub=="test"||sub=="review"){const L=sub=="review"?(S.learned[l]?l:0):l;quiz(shuf([...wq(L,6),...wq(L,4,1),...gq(L)]).slice(0,10),sub=="test"?"test":"words",sub=="review"?"مراجعة":"اختبار "+LV[l],5)}
+else if(sub=="place"){const qs=[];for(let i=0;i<6;i++)qs.push(...wq(i,2).map(q=>({...q,lv:i})));let i=0,sc=Array(6).fill(0);const el=A;(function sh(){if(i>=qs.length){let n=0;while(n<5&&sc[n]>=1&&sc.slice(0,n+1).every(x=>x>=1))n++;n=sc[0]<1?0:Math.min(5,sc.findIndex((x,k)=>x<1&&k>0)<0?5:sc.findIndex((x,k)=>x<1&&k>0)-1);S.lvl=Math.max(0,n);award("place",20);el.innerHTML=`<div class="card" style="text-align:center"><h2>مستواك المقترح</h2><h1>${LV[S.lvl]} – ${LN[S.lvl]}</h1><button class="btn" onclick="go('home')">ابدأ من هنا</button></div>`;return}const q=qs[i];el.innerHTML=`<div class="card"><span class="mu">اختبار المستوى ${i+1}/${qs.length}</span><h3 class="en">${q.q}</h3>${q.o.map((o,j)=>`<button class="opt" data-j="${j}">${o}</button>`).join("")}</div>`;el.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(+b.dataset.j===q.a)sc[q.lv]++;i++;sh()})})()}
+}
+const SYS=()=>`You are a friendly English tutor for an Arabic speaker at CEFR level ${LV[S.lvl]}. Reply in simple English suited to that level (max 3 sentences) and ask one follow-up question. If the student made mistakes, add a new line starting with "✏️" and explain the corrections briefly in Arabic. If asked to translate or simplify, answer in Arabic/English accordingly. If asked to evaluate, give a CEFR estimate and 3 tips in Arabic.`;
+async function tutor(){const A=$("app");if(!chat.length)chat=[{r:"ai",t:"Hello! Let’s talk. What did you do today? 😊"}];
+A.innerHTML=head("المدرس الذكي 🤖")+`<div class="chips"><button class="chip" onclick="ask('Please evaluate my English level based on our chat.')">📊 قيّم مستواي</button><button class="chip" onclick="ask('Please simplify your last message and translate it to Arabic.')">🔤 بسّط وترجم</button><button class="chip" onclick="ask('Start a daily conversation about food.')">💬 محادثة اليوم</button></div><div id="ch"></div><div class="row"><input id="mi" class="en" placeholder="Type in English…" autocomplete="off"><button class="btn sm" id="sd">إرسال</button></div>`;
+paint();$("sd").onclick=()=>{const v=$("mi").value.trim();if(v)ask(v)};$("mi").onkeydown=e=>{if(e.key=="Enter")$("sd").click()};
+try{sample=sample||await claude.use("sample")}catch(e){sample=null}}
+function paint(){const c=$("ch");if(!c)return;c.innerHTML="";chat.forEach(m=>{const d=document.createElement("div");d.className="msg "+(m.r=="me"?"me":"ai");d.textContent=m.t;if(m.r=="ai"){const b=document.createElement("button");b.textContent=" 🔊";b.style.cssText="border:0;background:none;cursor:pointer";b.onclick=()=>speak(m.t.split("✏️")[0]);d.appendChild(b)}c.appendChild(d)})}
+async function ask(t){chat.push({r:"me",t});const i=$("mi");if(i)i.value="";chat.push({r:"ai",t:"…"});paint();let out;
+try{if(!sample)throw 0;const msgs=chat.slice(0,-1).map(m=>({role:m.r=="me"?"user":"assistant",content:m.t}));while(msgs.length&&msgs[0].role!="user")msgs.shift();msgs[0].content=SYS()+"\n\nStudent: "+msgs[0].content;const r=await sample(msgs,{cache:false,modelTier:"quick"});out=r.text}catch(e){out="(المدرس الذكي غير متاح الآن) Good! Tell me more. What is your favorite food?\n✏️ جرّب كتابة جملة كاملة، وسأصحح لك عند توفر الاتصال بالمدرس الذكي."}
+chat[chat.length-1].t=out;S.xp+=2;touch();save();paint();if(view=="tutor")speak(out.split("✏️")[0])}
+window.ask=ask;window.award=award;window.R=R;window.ST=ST;window.S=S;window.save=save;window.render=render;
+render();
+</script>
+</body>
+</html>

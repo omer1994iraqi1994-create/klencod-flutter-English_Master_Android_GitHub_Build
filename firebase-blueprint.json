@@ -1,0 +1,87 @@
+{
+  "entities": {
+    "UserProgress": {
+      "title": "UserProgress",
+      "description": "Tracks the authenticated learner's CEFR level, XP, daily streak, last studied section, and challenge progress.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the learner." },
+        "displayName": { "type": "string", "description": "Learner display name." },
+        "currentLevel": { "type": "integer", "description": "Current CEFR level index (0=A1 to 5=C2)." },
+        "xp": { "type": "integer", "description": "Total earned experience points." },
+        "streakDays": { "type": "integer", "description": "Consecutive active learning days." },
+        "lastActiveDate": { "type": "string", "description": "ISO date YYYY-MM-DD of the last learning activity." },
+        "lastSection": { "type": "string", "description": "Identifier of the last studied section." },
+        "placementCompleted": { "type": "boolean", "description": "Whether the placement quiz has been completed." },
+        "dailyChallengeDate": { "type": "string", "description": "ISO date YYYY-MM-DD of the completed daily challenge." },
+        "dailyChallengeDone": { "type": "boolean", "description": "Whether today's daily challenge is complete." },
+        "weeklyQuizScore": { "type": "integer", "description": "Best percentage score on the weekly quiz (0-100)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp (FieldValue.serverTimestamp())." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp (FieldValue.serverTimestamp())." }
+      },
+      "required": ["userId", "displayName", "currentLevel", "xp", "streakDays", "lastActiveDate", "lastSection", "placementCompleted", "dailyChallengeDate", "dailyChallengeDone", "weeklyQuizScore", "createdAt", "updatedAt"]
+    },
+    "LessonCompletion": {
+      "title": "LessonCompletion",
+      "description": "Tracks completion status and best score for a specific CEFR level and section.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the learner." },
+        "levelIndex": { "type": "integer", "description": "CEFR level index (0..5)." },
+        "sectionId": { "type": "string", "description": "Section identifier (e.g., letters, words, gram)." },
+        "bestScore": { "type": "integer", "description": "Best percentage score achieved (0..100)." },
+        "completedCount": { "type": "integer", "description": "Number of times completed." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp." }
+      },
+      "required": ["userId", "levelIndex", "sectionId", "bestScore", "completedCount", "createdAt", "updatedAt"]
+    },
+    "LearnedWord": {
+      "title": "LearnedWord",
+      "description": "Vocabulary word saved by the learner for spaced review and mastery tracking.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the learner." },
+        "word": { "type": "string", "description": "English vocabulary word." },
+        "translation": { "type": "string", "description": "Arabic translation." },
+        "levelIndex": { "type": "integer", "description": "CEFR level index (0..5)." },
+        "reviewCount": { "type": "integer", "description": "Number of successful reviews." },
+        "mastered": { "type": "boolean", "description": "Whether the word is mastered." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server update timestamp." }
+      },
+      "required": ["userId", "word", "translation", "levelIndex", "reviewCount", "mastered", "createdAt", "updatedAt"]
+    },
+    "TutorMessage": {
+      "title": "TutorMessage",
+      "description": "Persisted message in the AI English Tutor conversation.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the learner." },
+        "role": { "type": "string", "enum": ["user", "assistant"], "description": "Message author role." },
+        "content": { "type": "string", "description": "Message text." },
+        "levelIndex": { "type": "integer", "description": "CEFR level index (0..5)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server creation timestamp." }
+      },
+      "required": ["userId", "role", "content", "levelIndex", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProgress" },
+      "description": "Per-user learning progress profile."
+    },
+    "/users/{userId}/lesson_completions/{lessonId}": {
+      "schema": { "$ref": "#/entities/LessonCompletion" },
+      "description": "Completed lessons and best scores owned by the user."
+    },
+    "/users/{userId}/learned_words/{wordId}": {
+      "schema": { "$ref": "#/entities/LearnedWord" },
+      "description": "Learned vocabulary cards for spaced review owned by the user."
+    },
+    "/users/{userId}/tutor_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/TutorMessage" },
+      "description": "AI Tutor conversation history owned by the user."
+    }
+  }
+}
